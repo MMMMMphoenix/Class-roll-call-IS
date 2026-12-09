@@ -1,0 +1,32 @@
+flowchart TD
+    %% 图01: 高校教学组织与系统角色职责图 (V2.0 规范重构)
+    classDef root fill:#1E3A8A,stroke:#1E3A8A,color:#FFFFFF,font-weight:bold
+    classDef org fill:#EFF6FF,stroke:#3B82F6,color:#1E3A8A,font-weight:bold
+    classDef role fill:#ECFDF5,stroke:#10B981,color:#065F46,font-weight:bold
+    classDef duty fill:#F8FAFC,stroke:#94A3B8,color:#334155
+
+    U["高校教学管理体系"]:::root
+
+    JWC["教务处（校级教学管理）"]:::org
+    XY["二级学院与教研室"]:::org
+    CLASS["教学班与行政班"]:::org
+
+    U --> JWC
+    U --> XY
+    U --> CLASS
+
+    R1["E01 教务管理员 (admin)"]:::role
+    R2["E02 任课教师 (teacher)"]:::role
+    R3["E03 在校学生 (student)"]:::role
+
+    JWC --> R1
+    XY --> R2
+    CLASS --> R3
+
+    D1["学期校历维护 / 院系师生档案\n课程与教学班组建 / 课表冲突检测\nExcel批量导入 / 回收站与一键备份"]:::duty
+    D2["查看本人课表与在册名单\n发起动态二维码点名与投影大屏监控\n人工修正考勤 / 审批请假 / 导出报表"]:::duty
+    D3["手机扫码2秒完成课堂签到\n查看个人课表与出勤预警日历\n在线提交请假与补签申诉"]:::duty
+
+    R1 --> D1
+    R2 --> D2
+    R3 --> D3

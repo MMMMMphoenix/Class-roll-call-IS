@@ -1,0 +1,54 @@
+flowchart TB
+    %% 图04: 系统总体功能与技术架构图 (V2.0 现代全栈架构)
+    classDef client fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,font-weight:bold
+    classDef api fill:#EEF2FF,stroke:#4F46E5,color:#312E81,font-weight:bold
+    classDef svc fill:#F0FDF4,stroke:#16A34A,color:#166534
+    classDef data fill:#FFF7ED,stroke:#EA580C,color:#9A3412,font-weight:bold
+    classDef ops fill:#F8FAFC,stroke:#64748B,color:#334155
+
+    subgraph FE["前端展示层 — React 18 + Vite + TypeScript + Tailwind + shadcn/ui + ECharts"]
+        direction LR
+        UI1["教务管理与无门槛数据中心\n(引导向导 / 中文下拉 / Excel导入 / 回收站)"]:::client
+        UI2["教师工作台 & 投影大屏\n(动态二维码 / 实时榜单 / 审批 / 导出)"]:::client
+        UI3["学生移动端 H5\n(2秒扫码 / 回执 / 日历 / 在线请假)"]:::client
+    end
+
+    subgraph GW["通信与鉴权层 — FastAPI + JWT RBAC + WebSocket"]
+        direction LR
+        REST["RESTful OpenAPI v1\n(Pydantic v2 严格校验)"]:::api
+        WS["WebSocket 实时推送网关\n(大屏秒级签到广播)"]:::api
+        AUTH["JWT 鉴权 & RBAC 守卫\n(bcrypt + 限流 + CORS)"]:::api
+    end
+
+    subgraph BIZ["核心业务服务层 — Python 3.12 模块化服务"]
+        direction LR
+        M1["S1 身份与基础档案\nP1.1~P1.3"]:::svc
+        M2["S2 教学组织与排课\nP2.1~P2.3 + 冲突引擎"]:::svc
+        M3["S3 智慧考勤引擎\nHMAC动态码 + 6层校验 + 申诉 + 统计"]:::svc
+        M4["S4 无门槛数据中心\nopenpyxl模板预检 + PDF报表 + 备份审计"]:::svc
+    end
+
+    subgraph DB["数据持久层 — Docker Compose 一键部署"]
+        direction LR
+        MYSQL[("MySQL 8.0 (InnoDB utf8mb4)\n18张 3NF 规范化表\nSQLAlchemy 2.0 + Alembic")]:::data
+        FS[("本地/卷存储\nExcel导出 / PDF报表 / 佐证附件 / 逻辑备份")]:::ops
+    end
+
+    UI1 --> REST
+    UI2 --> REST
+    UI2 <--> WS
+    UI3 --> REST
+
+    REST --> AUTH
+    WS --> AUTH
+    AUTH --> M1
+    AUTH --> M2
+    AUTH --> M3
+    AUTH --> M4
+
+    M1 --> MYSQL
+    M2 --> MYSQL
+    M3 --> MYSQL
+    M4 --> MYSQL
+    M4 --> FS
+    M3 --> FS

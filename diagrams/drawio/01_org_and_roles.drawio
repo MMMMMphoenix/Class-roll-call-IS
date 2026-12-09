@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Antigravity" modified="2026-12-09" version="24.0">
+  <diagram id="01_org_and_roles" name="图 01  高校教学组织与系统角色职责结构图（V2.0 规范版）">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="580" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_banner" value="图 01  高校教学组织与系统角色职责结构图（V2.0 规范版）" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1120" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="高校教学与课堂考勤管理体系" style="rounded=1;arcSize=12;fillColor=#1E3A8A;strokeColor=#1E3A8A;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="360" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" value="教务处&lt;br/&gt;（校级教学组织与数据治理）" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="175" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="二级学院与教研室&lt;br/&gt;（课程教学实施主体）" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="175" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="教学班与行政班&lt;br/&gt;（课堂出勤对象群体）" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="175" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="E01 教务管理员 (admin)" style="rounded=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="290" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="E02 任课教师 (teacher)" style="rounded=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="455" y="290" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="E03 在校学生 (student)" style="rounded=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="825" y="290" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="• 学期校历与节假日维护&lt;br/&gt;• 院系/行政班/师生档案管理&lt;br/&gt;• 课程与教学班组建及三维度排课冲突检测&lt;br/&gt;• Excel 批量预检导入、回收站与一键备份" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="390" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="• 查看本人课表与教学班在册名单&lt;br/&gt;• 一键发起动态二维码点名与投影大屏监控&lt;br/&gt;• 人工修正考勤（强制填理由入审计日志）&lt;br/&gt;• 审批请假/补签申诉、导出 Excel/PDF 报表" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="390" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="• 移动端 H5 扫码 2 秒完成课堂签到&lt;br/&gt;• 实时获取明确回执（正常/迟到/失败原因）&lt;br/&gt;• 查阅个人课表、出勤率与低出勤预警&lt;br/&gt;• 在线提交请假申请与课后补签申诉" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontFamily=Microsoft YaHei;fontSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="790" y="390" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="u" target="o1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="u" target="o2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="u" target="o3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o1" target="r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o2" target="r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o3" target="r3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="r1" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="r2" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="r3" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

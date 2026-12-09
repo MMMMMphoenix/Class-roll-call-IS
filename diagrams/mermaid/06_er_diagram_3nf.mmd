@@ -1,0 +1,217 @@
+erDiagram
+    %% 图06: 智慧课堂考勤与教学管理系统 3NF E-R 图（全部 18 张规范化实体表）
+
+    users {
+        bigint id PK
+        varchar username UK
+        varchar role
+        varchar display_name
+        tinyint is_active
+        datetime deleted_at
+    }
+
+    departments {
+        bigint id PK
+        varchar dept_code UK
+        varchar dept_name
+        datetime deleted_at
+    }
+
+    admin_classes {
+        bigint id PK
+        varchar class_code UK
+        varchar class_name
+        bigint department_id FK
+        smallint grade_year
+        datetime deleted_at
+    }
+
+    teachers {
+        bigint id PK
+        bigint user_id FK
+        varchar teacher_no UK
+        varchar teacher_name
+        bigint department_id FK
+        varchar title
+        datetime deleted_at
+    }
+
+    students {
+        bigint id PK
+        bigint user_id FK
+        varchar student_no UK
+        varchar student_name
+        bigint department_id FK
+        bigint admin_class_id FK
+        varchar academic_status
+        datetime deleted_at
+    }
+
+    terms {
+        bigint id PK
+        varchar term_code UK
+        varchar term_name
+        date start_date
+        date end_date
+        tinyint total_weeks
+        varchar status
+    }
+
+    term_calendar_overrides {
+        bigint id PK
+        bigint term_id FK
+        date calendar_date
+        varchar day_type
+        tinyint follow_weekday
+        varchar label
+    }
+
+    courses {
+        bigint id PK
+        varchar course_code UK
+        varchar course_name
+        bigint department_id FK
+        varchar course_type
+        decimal credits
+    }
+
+    teaching_classes {
+        bigint id PK
+        varchar class_instance_code UK
+        bigint term_id FK
+        bigint course_id FK
+        varchar display_name
+        decimal warning_threshold
+        varchar status
+    }
+
+    teaching_class_teachers {
+        bigint id PK
+        bigint teaching_class_id FK
+        bigint teacher_id FK
+        varchar teacher_role
+    }
+
+    enrollments {
+        bigint id PK
+        bigint teaching_class_id FK
+        bigint student_id FK
+        varchar enroll_status
+    }
+
+    schedule_slots {
+        bigint id PK
+        bigint teaching_class_id FK
+        tinyint weekday
+        tinyint start_period
+        tinyint end_period
+        tinyint start_week
+        tinyint end_week
+        varchar week_parity
+        varchar classroom
+    }
+
+    schedule_adjustments {
+        bigint id PK
+        bigint teaching_class_id FK
+        bigint schedule_slot_id FK
+        varchar adjust_type
+        date original_date
+        date new_date
+        bigint created_by FK
+    }
+
+    attendance_sessions {
+        bigint id PK
+        varchar session_code UK
+        bigint teaching_class_id FK
+        bigint schedule_slot_id FK
+        bigint teacher_id FK
+        date session_date
+        varchar qr_secret
+        datetime started_at
+        datetime checkin_deadline_at
+        datetime late_deadline_at
+        varchar status
+    }
+
+    checkin_attempts {
+        bigint id PK
+        bigint session_id FK
+        bigint student_id FK
+        varchar result_status
+        varchar reject_reason
+        varchar device_fingerprint
+        datetime attempted_at
+    }
+
+    attendance_records {
+        bigint id PK
+        bigint session_id FK
+        bigint student_id FK
+        varchar status
+        datetime checkin_time
+        varchar source
+        tinyint risk_flagged
+        bigint modified_by FK
+    }
+
+    leave_appeals {
+        bigint id PK
+        bigint teaching_class_id FK
+        bigint session_id FK
+        bigint student_id FK
+        varchar appeal_type
+        date target_date
+        varchar status
+        bigint reviewer_id FK
+    }
+
+    audit_logs {
+        bigint id PK
+        bigint operator_id FK
+        varchar module
+        varchar action
+        varchar target_table
+        bigint target_id
+        varchar summary
+        datetime created_at
+    }
+
+    users ||--o| teachers : "1:1 教师账号"
+    users ||--o| students : "1:1 学生账号"
+    users ||--o{ audit_logs : "1:N 操作审计"
+    users ||--o{ schedule_adjustments : "1:N 发起调课"
+    users ||--o{ attendance_records : "1:N 人工修正"
+    users ||--o{ leave_appeals : "1:N 审批"
+
+    departments ||--o{ admin_classes : "1:N 行政班"
+    departments ||--o{ teachers : "1:N 教师"
+    departments ||--o{ students : "1:N 学生"
+    departments ||--o{ courses : "1:N 课程"
+    admin_classes ||--o{ students : "1:N 所属学生"
+
+    terms ||--o{ term_calendar_overrides : "1:N 校历特殊日"
+    terms ||--o{ teaching_classes : "1:N 开设教学班"
+    courses ||--o{ teaching_classes : "1:N 跨学期复用"
+
+    teaching_classes ||--o{ teaching_class_teachers : "1:N 一课多师"
+    teachers ||--o{ teaching_class_teachers : "1:N 授课"
+    teaching_classes ||--o{ enrollments : "1:N 选课名单"
+    students ||--o{ enrollments : "1:N 选修"
+    teaching_classes ||--o{ schedule_slots : "1:N 周课表"
+    teaching_classes ||--o{ schedule_adjustments : "1:N 调停补课"
+    schedule_slots ||--o{ schedule_adjustments : "1:N 异动关联"
+
+    teaching_classes ||--o{ attendance_sessions : "1:N 点名会话"
+    schedule_slots ||--o{ attendance_sessions : "1:N 对应课次"
+    teachers ||--o{ attendance_sessions : "1:N 发起点名"
+
+    attendance_sessions ||--o{ checkin_attempts : "1:N 扫码流水"
+    students ||--o{ checkin_attempts : "1:N 提交尝试"
+    attendance_sessions ||--o{ attendance_records : "1:N 正式考勤"
+    students ||--o{ attendance_records : "1:N 考勤明细"
+
+    teaching_classes ||--o{ leave_appeals : "1:N 申诉"
+    attendance_sessions ||--o{ leave_appeals : "1:N 补签关联"
+    students ||--o{ leave_appeals : "1:N 发起请假"

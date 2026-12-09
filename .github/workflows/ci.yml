@@ -1,0 +1,36 @@
+name: CI — Design Consistency, Backend Tests & Frontend Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  design-and-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Design Consistency (DDL / Code Standard / Data Dictionary / Diagrams)
+        run: python tests/test_design_consistency.py
+      - name: Install Backend Dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Backend Unit, Integration & Concurrency Tests
+        run: pytest -v tests/test_phase4_database_and_datacenter.py tests/test_phase5_api_and_concurrency.py
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm install
+      - name: TypeScript Strict Check & Vite Production Build
+        working-directory: frontend
+        run: npm run build

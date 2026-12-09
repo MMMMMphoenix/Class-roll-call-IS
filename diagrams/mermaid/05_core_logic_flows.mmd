@@ -1,0 +1,59 @@
+flowchart TB
+    %% 图05: 核心处理逻辑闭环图（修复原图24正常签到漏写库 & 原图25预警阻断报表 Bug）
+    classDef startend fill:#1E3A8A,stroke:#1E3A8A,color:#FFFFFF,font-weight:bold
+    classDef step fill:#EFF6FF,stroke:#3B82F6,color:#1E3A8A
+    classDef dec fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef ok fill:#ECFDF5,stroke:#10B981,color:#065F46
+    classDef err fill:#FEF2F2,stroke:#EF4444,color:#991B1B
+
+    subgraph FLOW1["流程A：学生扫码签到 6 层验证与入库闭环（修复原图24致命Bug）"]
+        direction TB
+        F1S(["开始：接收学生扫码请求 F09"]):::startend
+        C1{"1. JWT有效且\n学籍正常?"}:::dec
+        C2{"2. 点名会话\n处于 open?"}:::dec
+        C3{"3. 动态HMAC签名未过期\n且口令/围栏通过?"}:::dec
+        C4{"4. 学生在教学班\n在册名单 D06 中?"}:::dec
+        C5{"5. D09 中尚未\n存在本次有效签到?"}:::dec
+        C6{"6. 服务器时间 <=\n正常签到截止?"}:::dec
+        C7{"7. 服务器时间 <=\n迟到宽限截止?"}:::dec
+
+        R_ERR["写入 D08 原始流水(rejected + 精确原因)\n返回学生明确中文错误回执"]:::err
+        R_PRES["标记状态 = present(正常)\n同设备多号检测打风控标"]:::ok
+        R_LATE["标记状态 = late(迟到)\n同设备多号检测打风控标"]:::step
+        W_BOTH["写入 D08(accepted) 并原子写入 D09 正式考勤表\n(UNIQUE(session_id, student_id) 幂等防并发)"]:::ok
+        PUSH["WebSocket 秒级推送教师投影大屏\n并返回学生成功/迟到回执"]:::ok
+        F1E(["结束"]):::startend
+
+        F1S --> C1
+        C1 -- "否" --> R_ERR --> F1E
+        C1 -- "是" --> C2
+        C2 -- "否" --> R_ERR
+        C2 -- "是" --> C3
+        C3 -- "否" --> R_ERR
+        C3 -- "是" --> C4
+        C4 -- "否" --> R_ERR
+        C4 -- "是" --> C5
+        C5 -- "否(重复签到)" --> R_ERR
+        C5 -- "是" --> C6
+        C6 -- "是" --> R_PRES --> W_BOTH
+        C6 -- "否" --> C7
+        C7 -- "是" --> R_LATE --> W_BOTH
+        C7 -- "否(超时)" --> R_ERR
+        W_BOTH --> PUSH --> F1E
+    end
+
+    subgraph FLOW2["流程B：考勤统计、低出勤预警与报表并行汇合（修复原图25断头Bug）"]
+        direction TB
+        F2S(["开始：读取 D09 正式考勤数据"]):::startend
+        AGG["按学期/课程/教学班/学生多维分组聚合\n计算出勤率 = (正常 + 迟到权重) / 应出勤"]:::step
+        WARN{"存在学生或班级\n出勤率 < 预警阈值?"}:::dec
+        W_LOG["生成低出勤率红黄预警清单\n记录预警快照并高亮标示"]:::err
+        MERGE["汇合统计结果与预警清单"]:::step
+        OUT["生成交互ECharts看板 + 导出标准化Excel/PDF报表"]:::ok
+        F2E(["结束"]):::startend
+
+        F2S --> AGG --> WARN
+        WARN -- "是" --> W_LOG --> MERGE
+        WARN -- "否" --> MERGE
+        MERGE --> OUT --> F2E
+    end

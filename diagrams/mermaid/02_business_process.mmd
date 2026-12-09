@@ -1,0 +1,64 @@
+flowchart LR
+    %% 图02: 重组后标准化四泳道业务流程图 (V2.0 规范重构)
+    classDef startend fill:#1E3A8A,stroke:#1E3A8A,color:#FFFFFF,font-weight:bold
+    classDef task fill:#EFF6FF,stroke:#3B82F6,color:#1E3A8A
+    classDef engine fill:#EEF2FF,stroke:#6366F1,color:#312E81
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef ok fill:#ECFDF5,stroke:#10B981,color:#065F46
+
+    subgraph L1["泳道1：教务管理员 (E01)"]
+        direction TB
+        S0(["开始：新学期筹备"]):::startend
+        A1["创建学期与校历节假日"]:::task
+        A2["导入/维护院系、班级、师生档案\n(支持Excel模板预检导入)"]:::task
+        A3["组建课程与教学班\n并编排周课表"]:::task
+        A4{"三维度排课\n冲突检测"}:::decision
+        A5["发布生效课表与选课名单"]:::ok
+        S0 --> A1 --> A2 --> A3 --> A4
+        A4 -- "存在冲突\n返回调整" --> A3
+        A4 -- "无冲突" --> A5
+    end
+
+    subgraph L2["泳道2：任课教师 (E02)"]
+        direction TB
+        T1["查看课表与教学班名单"]:::task
+        T2["一键开启课堂点名\n设定有效窗口与防代签策略"]:::task
+        T3["全屏投屏15秒动态二维码\n实时监控签到滚动榜单"]:::task
+        T4["审批请假/补签申诉\n或人工修正(强制入审计)"]:::task
+        T5["查看出勤趋势与低出勤预警\n导出Excel/PDF标准报表"]:::ok
+        T1 --> T2 --> T3 --> T4 --> T5
+    end
+
+    subgraph L3["泳道3：智慧考勤引擎 (System)"]
+        direction TB
+        E1["生成唯一会话与HMAC动态签名码"]:::engine
+        E2["记录原始流水(D08)\n并执行6层合规+防代签校验"]:::engine
+        E3{"校验是否通过"}:::decision
+        E4["服务端权威判时(正常/迟到)\n原子写入正式考勤(D09)\nWebSocket秒级推大屏"]:::ok
+        E5["返回明确失败原因\n(过期/非本班/重复/风控)"]:::task
+        E6["收口自动判未签者为缺勤\n并行触发预警与汇总统计"]:::engine
+        E1 --> E2 --> E3
+        E3 -- "通过" --> E4 --> E6
+        E3 -- "拒绝" --> E5
+    end
+
+    subgraph L4["泳道4：在校学生 (E03)"]
+        direction TB
+        ST1["移动端扫码提交签到请求"]:::task
+        ST2["即时获取签到回执\n(成功/迟到/失败原因)"]:::task
+        ST3["查阅个人考勤日历\n或在线提交请假/补签申诉"]:::task
+        ST4(["结束：数据归档可追溯"]):::startend
+        ST1 --> ST2 --> ST3 --> ST4
+    end
+
+    A5 --> T1
+    T2 --> E1
+    E1 -.-> T3
+    T3 -. "学生扫描大屏二维码" .-> ST1
+    ST1 --> E2
+    E4 -. "实时同步" .-> T3
+    E4 -. "成功/迟到回执" .-> ST2
+    E5 -. "失败回执" .-> ST2
+    ST3 -- "提交申诉" --> T4
+    T4 -. "审批结果" .-> ST3
+    E6 --> T5

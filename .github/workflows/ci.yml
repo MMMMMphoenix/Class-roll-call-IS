@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Verify Design Consistency (DDL / Code Standard / Data Dictionary / Diagrams)
         run: python tests/test_design_consistency.py
+      - name: Verify Security, Redaction & Link Hygiene
+        run: python tests/test_security_and_redaction.py
       - name: Install Backend Dependencies
         run: pip install -r backend/requirements.txt
       - name: Run Backend Unit, Integration & Concurrency Tests
@@ -30,7 +32,7 @@ jobs:
           node-version: '22'
       - name: Install Frontend Dependencies
         working-directory: frontend
-        run: npm install
+        run: rm -f package-lock.json && npm install
       - name: TypeScript Strict Check & Vite Production Build
         working-directory: frontend
         run: npm run build
